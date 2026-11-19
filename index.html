@@ -1229,7 +1229,7 @@ const DATOS_INICIALES = [];
 // ============ STORAGE ============
 const STORAGE_KEY = 'med_geri_v1';
 const RECETAS_KEY = 'med_geri_recetas_v1';
-const APP_VERSION = 'vtii-2026-11-19-1';
+const APP_VERSION = 'vtii-2026-11-19-2';
 const SEM_KEY = 'med_geri_sem_v1';
 const HIST_KEY = 'med_geri_hist_v1';
 const CS_KEY = 'med_geri_cs_v1';
@@ -4392,7 +4392,7 @@ function _tokNomRes(s) {
 // Nombre prolijo y sexo de cada residente (solo para MOSTRAR y ORDENAR:
 // por dentro los datos siguen guardados con el nombre original, no se migra nada).
 // [nombre a mostrar, sexo, apellido clave]
-const RES_CANON = [];
+const RES_CANON = [["María Graciela Saravia", "F", "saravia"]];
 function _titleNom(s) {
   const t = String(s || '').trim().replace(/\s+/g, ' ');
   if (!t) return t;
