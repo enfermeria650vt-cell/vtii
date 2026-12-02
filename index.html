@@ -833,6 +833,7 @@ input:focus, select:focus, textarea:focus {
 .av-own { background:#EEEDFE; color:#3C3489; }
 .av-adm { background:#FAEEDA; color:#633806; }
 .av-nut { background:#FDE8F5; color:#7B1060; }
+.av-at { background:#E3F5EC; color:#0F5C3A; }
 .lug-name { font-size:10px; font-weight:500; color:#2B3A4A; text-align:center; line-height:1.25; }
 .login-pin-card { background:white; border-radius:14px; padding:20px; width:100%; display:flex; flex-direction:column; align-items:center; gap:14px; }
 .login-sel-name { font-size:13px; color:#667; margin:0; }
@@ -867,6 +868,8 @@ input:focus, select:focus, textarea:focus {
     <div class="login-card">
       <div class="login-role-lbl">Enfermeros/as</div>
       <div class="login-user-grid" id="lg-enf"></div>
+      <div class="login-role-lbl">Asistente terapéutico</div>
+      <div class="login-user-grid g3" id="lg-at"></div>
       <div class="login-role-lbl">Médico</div>
       <div class="login-user-grid g3" id="lg-med"></div>
       <div class="login-role-lbl">Dueños</div>
@@ -1013,6 +1016,7 @@ input:focus, select:focus, textarea:focus {
 // ===== SISTEMA DE LOGIN PIN =====
 const VT_USERS = [
   { nombre:'Mariela Serapio', iniciales:'MS', rol:'Enfermero', av:'av-enf' },
+  { nombre:'Asistente Terapéutico', iniciales:'AT', rol:'Asistente terapéutico', av:'av-at' },
   { nombre:'Agustina Tuma', iniciales:'AT', rol:'Médico', av:'av-med' },
   { nombre:'Martín Bellagamba', iniciales:'MB', rol:'Dueño', av:'av-own' },
   { nombre:'Cecilia Abeleira', iniciales:'CA', rol:'Dueño', av:'av-own' },
@@ -1024,6 +1028,7 @@ const VT_USERS = [
 // PINs por defecto por usuario (SHA-256)
 const DEFAULT_PINS = {
   'Mariela Serapio': 'a13df1211cf4c38cdb7a165c67f8e5ab6fded2982c2cb1f55d4cefef880183d5',
+  'Asistente Terapéutico': '953abe48dfdfa8e256eca457f2987a119d7bf4fddc4964cde3b3b9bd12fb2d5c',
   'Agustina Tuma': 'f020272c938ba0a213d31613fd5a1a8b053c693d489551f8b24e900db43d6873',
   'Martín Bellagamba': 'fb7bab9edf08f024aabf3501518399e82ab590666207a8b0ab7963b181ecf4b8',
   'Cecilia Abeleira': '8c93cd35d2c753657eb0a18984001dba9f3c0409dcac98a381290d9e1ed151f4',
@@ -1053,7 +1058,7 @@ let pinCurrent = '';
 let pinSelectedUser = null;
 
 function renderLoginUsers() {
-  const groups = { 'Enfermero':'lg-enf', 'Médico':'lg-med', 'Dueño':'lg-own', 'Admin':'lg-adm', 'Nutricionista':'lg-nut' };
+  const groups = { 'Enfermero':'lg-enf', 'Asistente terapéutico':'lg-at', 'Médico':'lg-med', 'Dueño':'lg-own', 'Admin':'lg-adm', 'Nutricionista':'lg-nut' };
   Object.keys(groups).forEach(rol => {
     const el = document.getElementById(groups[rol]);
     if (!el) return;
@@ -1183,7 +1188,7 @@ function aplicarPermisos(rol) {
       const el = document.getElementById(id); if (el) el.style.display='none';
     });
   }
-  if (rol === 'Enfermero') {
+  if (rol === 'Enfermero' || rol === 'Asistente terapéutico') {
     ['btn-nuevo-residente','btn-reset','btn-export','btn-config-sync-v2','btn-sync'].forEach(id => {
       const el = document.getElementById(id); if (el) el.style.display='none';
     });
@@ -1229,7 +1234,7 @@ const DATOS_INICIALES = [];
 // ============ STORAGE ============
 const STORAGE_KEY = 'med_geri_v1';
 const RECETAS_KEY = 'med_geri_recetas_v1';
-const APP_VERSION = 'vtii-2026-11-19-2';
+const APP_VERSION = 'vtii-2026-12-02-1';
 const SEM_KEY = 'med_geri_sem_v1';
 const HIST_KEY = 'med_geri_hist_v1';
 const CS_KEY = 'med_geri_cs_v1';
